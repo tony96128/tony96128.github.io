@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wong Chi Wang, Owen — AI Operations & Business Systems Manager</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 11mm 13.5mm 11mm 13.5mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 9.05pt;
+      line-height: 1.39;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a {
+      color: #111827;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .name {
+      font-size: 19.5pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.12;
+    }
+    .headline {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: 0.02em;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 12px;
+      font-size: 8.45pt;
+      color: #374151;
+    }
+    .sep {
+      color: #9ca3af;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 8px;
+    }
+    .section-title {
+      font-size: 9.3pt;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #0f172a;
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 1.5px;
+      margin-bottom: 5px;
+    }
+
+    /* Profile */
+    .profile-text {
+      color: #1f2937;
+      font-size: 8.95pt;
+      line-height: 1.41;
+    }
+
+    /* Bullets */
+    ul.bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul.bullets li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 3.2px;
+      color: #1f2937;
+    }
+    ul.bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .lead {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Portfolio Callout */
+    .portfolio-box {
+      margin-top: 4.5px;
+      padding: 5px 8.5px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #1e3a8a;
+      border-radius: 3px;
+      font-size: 8.55pt;
+      color: #1e293b;
+      line-height: 1.36;
+    }
+
+    /* Experience Items */
+    .job {
+      margin-bottom: 6.5px;
+      break-inside: avoid;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1px;
+    }
+    .job-role {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .job-date {
+      font-size: 8.55pt;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .job-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2.5px;
+    }
+    .job-company {
+      font-size: 8.85pt;
+      font-style: italic;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+    .job-loc {
+      font-size: 8.35pt;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .edu-degree {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .edu-school {
+      font-style: italic;
+      color: #374151;
+      font-size: 8.85pt;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      font-size: 8.65pt;
+      line-height: 1.36;
+    }
+    .skill-cat {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    code {
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 8.3pt;
+      background: #f1f5f9;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="name">Wong Chi Wang, Owen</div>
+    <div class="headline">AI Operations &amp; Business Systems Manager</div>
+    <div class="contact-bar">
+      <span><a href="mailto:tony96128@gmail.com">tony96128@gmail.com</a></span>
+      <span class="sep">|</span>
+      <span>+852 5622 7009</span>
+      <span class="sep">|</span>
+      <span>Hong Kong</span>
+      <span class="sep">|</span>
+      <span><a href="https://github.com/tony96128">github.com/tony96128</a></span>
+      <span class="sep">|</span>
+      <span><a href="https://linkedin.com/in/owenwonglink">linkedin.com/in/owenwonglink</a></span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">Profile</div>
+    <p class="profile-text">
+      Hands-on <strong>AI Operations &amp; Business Systems Manager</strong> who turns fragmented departmental workflows into a unified <strong>"Company OS"</strong>—aligning Sales, Supply Chain, Finance, HR, and Marketing around a single source of truth while eliminating routine manual work. Combines <strong>6+ years</strong> of commercial operations, tier-1 key account growth, and 0-to-1 venture execution across Hong Kong and Taiwan with production AI &amp; full-stack delivery (<strong>Google Antigravity, Claude / Claude Code, Google Gemini, OpenAI GPT, Local Qwen via <code>llama.cpp</code>, MCP, BrowserOS / Playwright, ComfyUI, Python, SQL, TypeScript, REST APIs, Google Workspace, Notion, Discord</strong>). Proven ability to diagnose operational bottlenecks, establish cross-functional SOPs, ship internal tools without waiting on engineering queues, and drive measurable revenue and margin gains.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Company OS &amp; AI Systems in Practice</div>
+    <ul class="bullets">
+      <li>
+        <span class="lead">Cross-Departmental "Company OS" &amp; Single-Truth BI (Management / HR / Marketing / Ops):</span>
+        Interconnected <strong>Google Workspace (Drive, Sheets, Gmail APIs), Notion, Discord, Telegram, and WhatsApp</strong> into centralized operating environments across HR, Sales, Marketing, and Operations. Orchestrated <strong>Google Gemini, Claude, and OpenAI APIs</strong> to power executive BI dashboards presenting <strong>one unified real-time metric view</strong> across sales velocity, campaign ROI, stock position, and cost structures—eliminating recurring manual status reporting.
+      </li>
+      <li>
+        <span class="lead">Autonomous Order-to-Procurement &amp; Supply Chain Loop (Logistics / Inventory / Finance):</span>
+        Engineered an LLM email-triage pipeline that classifies incoming customer orders, routes transactions to the target backend, and dispatches daily fulfillment manifests to warehouse teams via <strong>Telegram</strong>. Linked live order streams to <strong>Google Sheets API</strong> with automated safety-stock monitoring that issues supplier purchase orders (POs) before raw-material stockouts occur.
+      </li>
+      <li>
+        <span class="lead">Agentic Full-Stack Delivery — CRM, POS &amp; Mobile Field Ops (Sales / BD / Frontline Teams):</span>
+        Leveraged <strong>Google Antigravity, Claude Code, and multi-CLI AI toolbenches</strong> to ship an automated <strong>BD Pipeline CRM</strong>, <strong>two production POS platforms</strong> (Cloudflare Workers Edge + Flask/SQLite), <strong>SnapLog</strong> (an iOS field-operations app converting before/after inspection photos into standardized PDF reports), bilingual customer-facing web apps, and <strong>ComfyUI / Wan 2.2 + FFmpeg</strong> visual/video pipelines—all without external engineering or agency headcount.
+      </li>
+      <li>
+        <span class="lead">Multi-Agent Workflow Governance, MCP Servers &amp; Local/RAG Systems (Systems / R&amp;D):</span>
+        Designed a <strong>Zero-Conflict Multi-Agent Production Protocol</strong> featuring partitioned handoff queues, cross-team ticket routing (<code>CBR</code>), red/yellow/green approval gates, automated preflight permission checks, one-click Excel-to-engine sync, and 3-line Discord status digests. Led full product rebuilds (<em>RuneVault 2.0</em>) backed by headless automated QA suites and 20-seed simulations; built custom <strong>MCP (Model Context Protocol)</strong> servers, self-hosted <strong>FastAPI + Cloudflare Tunnel + Local Qwen (<code>llama.cpp</code>)</strong> agent infrastructure, and a <strong>330,000-poem multi-source RAG &amp; Q&amp;A platform</strong> (CUHK) governed by strict system-prompt guardrails.
+      </li>
+    </ul>
+    <div class="portfolio-box">
+      <strong>Portfolio &amp; Systems Index (<a href="https://github.com/tony96128">github.com/tony96128</a>):</strong> 30+ repositories (19+ documented systems) spanning spreadsheet workspace provisioning, edge/backend POS, iOS PDF reporting, MCP agent bridges, browser automation (<strong>BrowserOS / Playwright / Camoufox</strong>), local AI CLI launcher benches, and media pipelines. <em>Commercial client code is private; live architectural walkthroughs available on request.</em>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Work Experience</div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Operations &amp; Business Systems Manager</span>
+        <span class="job-date">Sep 2026 – Present</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">Commercial Enterprise (Current Employer)</span>
+        <span class="job-loc">Hong Kong</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">Company OS Rollout:</span> Designed and deployed cross-departmental operating workflows connecting <strong>Sales, Marketing, HR, and Operations</strong> across <strong>Google Workspace (Drive/Sheets), Notion, and Discord</strong>, establishing clear ownership boundaries and standardized SOPs.</li>
+        <li><span class="lead">Single-Source Executive BI:</span> Built AI-assisted management dashboards (<strong>Google Antigravity / Gemini / Claude + Python &amp; Sheets API</strong>) consolidating commercial pipeline, marketing performance, and operational KPIs into one unified real-time data stream.</li>
+        <li><span class="lead">Routine Task Elimination:</span> Automated recurring document routing, data entry, cross-team handoffs, and internal reporting—compressing turnaround from next-day manual reconciliation to instant automated execution.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Key Account Manager</span>
+        <span class="job-date">Feb 2026 – Aug 2026</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">Eve Bliss</span>
+        <span class="job-loc">Hong Kong</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">4.3x Sales Volume Growth:</span> Grew monthly sales volume from <strong>2,000 to 8,700 cans</strong> across tier-1 retail and lifestyle accounts including <strong>CitySuper, Wellcome, ParknShop, 7-Eleven, NXTRY, and Pickleball venues</strong>.</li>
+        <li><span class="lead">Commercial &amp; Pricing Architecture:</span> Structured B2B wholesale pricing tiers, consignment frameworks, and recurring subscription models across key retail and hospitality partners.</li>
+        <li><span class="lead">Order-to-Payment Automation:</span> Built automated PO-to-settlement tracking and multi-account monthly sales reporting on <strong>Google Sheets API</strong>, aligning Sales, Logistics, and Finance reconciliation.</li>
+        <li><span class="lead">Flagship Brand Activation:</span> Conceptualized and executed all brand events—including Hong Kong's first concept non-alcoholic (NA) bar in Central—producing visual collateral in-house via generative AI design pipelines (<strong>ComfyUI &amp; Layout Tooling</strong>).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Operations &amp; Systems Consultant (Contract)</span>
+        <span class="job-date">Mar 2026</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">Folk The Bar</span>
+        <span class="job-loc">Tainan, Taiwan</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">Operational Turnaround:</span> Restructured venue operations, merchant partnerships, and self-built event programming (No. 8 Youai Street), turning performance from <strong>loss-making to break-even</strong>.</li>
+        <li><span class="lead">AI-Built POS &amp; Frontline SOPs:</span> Built and deployed the venue's custom POS and reporting system using agentic AI coding workflows, translating live transaction data into daily frontline staffing, purchasing, and menu pricing SOPs.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Operations Manager</span>
+        <span class="job-date">Jun 2020 – Nov 2025</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">五味雜陳 Magnolia Lab Limited</span>
+        <span class="job-loc">Hong Kong</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">50+ Partner Operational Backbone:</span> Built and scaled the end-to-end operational framework supporting <strong>50+ retail, medical clinic, and F&amp;B partners</strong> across Hong Kong's FMCG sector, defining the <em>"TCM-infused Spirit"</em> positioning.</li>
+        <li><span class="lead">Zero-Touch Back-Office Transformation:</span> Replaced manual routines with an integrated AI workflow—combining LLM email-to-order triage, Telegram warehouse dispatch, live Google Sheets API inventory sync, and autonomous supplier PO generation.</li>
+        <li><span class="lead">Cost Engineering &amp; Margin Control:</span> Governed the R&amp;D-to-Sales lifecycle using <strong>SQL inventory systems</strong> and cost-modeling matrices to monitor <strong>Gross Profit Margin (GPM)</strong> and optimize resource allocation.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Operations Manager</span>
+        <span class="job-date">Feb 2025 – Nov 2025</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">五味堂 Clan &amp; Company</span>
+        <span class="job-loc">Hong Kong</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">0-to-1 Venue Launch &amp; HK$250K Monthly Revenue:</span> Established the venue from zero—from concept alignment with 大安茶冰室 to physical buildout and frontline SOPs—achieving stable monthly revenue of <strong>HK$250K</strong> and managing monthly cross-brand event calendars.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Project Lead (Project-Based)</span>
+        <span class="job-date">Sep 2024 – Mar 2025</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">The Chinese University of Hong Kong (CUHK)</span>
+        <span class="job-loc">Hong Kong</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">Full-Stack AI Research Platform:</span> Delivered a complete research web platform spanning <strong>330,000 Tang–Song Dynasty poems</strong>—combining <strong>Python</strong> corpus processing, multi-source <strong>RAG / natural-language Q&amp;A retrieval</strong> with system-prompt guardrails, and technical workshops for campus and public audiences.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-role">Business Development Manager (Consulting Focus)</span>
+        <span class="job-date">Dec 2023 – May 2024</span>
+      </div>
+      <div class="job-sub">
+        <span class="job-company">FunNow Group</span>
+        <span class="job-loc">Singapore &amp; Hong Kong</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="lead">+150% Platform Sales Growth:</span> Led a 3-person BD team across F&amp;B, Retail, and Travel channels; implemented quarterly KPI frameworks driving a <strong>150% sales volume increase</strong> and sustained <strong>7–20% monthly growth</strong>.</li>
+        <li><span class="lead">Automated CRM &amp; Marketing Alignment:</span> Built an automated BD pipeline CRM generating management reports; aligned merchant acquisition with <strong>Google/Meta performance marketing (CPA, CPM, CPC)</strong> and SEO strategies to resolve platform bottlenecks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Education</div>
+    <div class="edu-row">
+      <div>
+        <span class="edu-degree">Justice Administration and Law Enforcement Management</span>
+        <span class="sep"> — </span>
+        <span class="edu-school">Hong Kong Baptist University</span>
+      </div>
+      <span class="job-date">2017 – 2019</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Core Competencies, AI Ecosystem &amp; Technical Stack</div>
+    <div class="skills-grid">
+      <div><span class="skill-cat">AI Platforms, Agents &amp; Models:</span> Google Antigravity | Claude &amp; Claude Code | Google Gemini &amp; AI Studio | OpenAI (GPT / Codex APIs) | Local LLMs (Qwen / <code>llama.cpp</code> / Google Colab) | MCP (Model Context Protocol) | BrowserOS / Playwright / Camoufox | Multi-Agent Zero-Conflict SOPs | RAG &amp; Guardrails</div>
+      <div><span class="skill-cat">Generative Media &amp; Creative Ops:</span> ComfyUI &amp; Wan 2.2 (Node-Based Image/Video Graphs) | FFmpeg &amp; Automated TTS/Subtitle Pipelines | AI Event &amp; Brand Collateral Production</div>
+      <div><span class="skill-cat">Company OS &amp; Engineering:</span> Python | SQL (SQLite) | TypeScript / JavaScript | C# / .NET | FastAPI / Flask / Next.js | Cloudflare Workers &amp; Tunnels | Vercel | Google Workspace &amp; Sheets API (Drive/Gmail) | Notion / Discord / Telegram / WhatsApp APIs | Godot 4.8 &amp; Blender 5.3 Python API</div>
+      <div><span class="skill-cat">Operations, Commercial &amp; Languages:</span> Business Operations (BizOps) | Cross-Departmental SOP Design | Executive BI Dashboards | Order-to-Payment &amp; Autonomous Procurement | Cost &amp; GPM Modeling | Key Account Management | Google/Meta CPA/CPC &amp; SEO | Cantonese (Native) | English (Fluent) | Mandarin (Fluent)</div>
+    </div>
+  </section>
+
+</body>
+</html>

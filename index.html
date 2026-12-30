@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owen Wong — AI Operations &amp; Company OS Architect</title>
+  <meta name="description" content="Wong Chi Wang, Owen — AI Operations & Business Systems Manager. Building unified Company OS workflows, multi-agent governance, MCP servers, and zero-touch operations across Hong Kong & Taiwan." />
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-grid: rgba(148, 163, 184, 0.055);
+      --surface: #0d121c;
+      --surface-2: #131a28;
+      --surface-3: #192234;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --amber: #f59e0b;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+      --glow: rgba(56, 189, 248, 0.13);
+      --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.72);
+      --radius: 22px;
+      --radius-sm: 13px;
+      --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang HK", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-grid: rgba(15, 23, 42, 0.05);
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f7;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.4);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-2: #059669;
+      --amber: #d97706;
+      --gold: #b45309;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+      --glow: rgba(2, 132, 199, 0.08);
+      --shadow: 0 14px 32px -16px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.09), transparent 36%),
+        radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.08), transparent 34%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Sticky Telemetry Topbar */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      max-width: 1320px;
+      margin: 14px auto 0;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .sys-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a {
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+    .ctrl-pill:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .ctrl-pill.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041019;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    /* Main Bento Container */
+    .container {
+      max-width: 1320px;
+      margin: 20px auto 64px;
+      padding: 0 18px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tile {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mx, -200px) var(--my, -200px),
+        var(--glow),
+        transparent 45%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+    .tile > * { position: relative; z-index: 1; }
+    .tile:hover { border-color: var(--border-strong); }
+
+    .span-8 { grid-column: span 8; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    /* Tile Micro-header */
+    .tile-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+    .kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* HERO TILE */
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .hero-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .hero-title .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-pitch {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+    .hero-pitch strong { color: var(--text); }
+
+    /* AI Ecosystem Dock */
+    .ai-dock-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+    .ai-dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+    }
+    .ai-pill:hover, .ai-pill.active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+      transform: translateY(-1px);
+    }
+    .ai-pill.featured {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.12));
+    }
+    .ai-Inspector {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 18px;
+      min-height: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03111a;
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.07);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    /* METRICS 2x2 TILE */
+    .metrics-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      height: calc(100% - 28px);
+    }
+    .metric-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: clamp(24px, 2.4vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--accent);
+    }
+    .metric-card:nth-child(2) .metric-val { color: var(--accent-2); }
+    .metric-card:nth-child(3) .metric-val { color: var(--amber); }
+    .metric-card:nth-child(4) .metric-val { color: var(--violet); }
+    .metric-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--text);
+    }
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* COMPANY OS SWITCHBOARD TILE */
+    .os-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tile-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+    .mode-btn.active.before {
+      background: rgba(251, 113, 133, 0.18);
+      color: var(--rose);
+    }
+    .mode-btn.active.after {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent-2);
+    }
+
+    .dept-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .dept-tab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+    .dept-tab.active, .dept-tab:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+    }
+
+    .pipeline-stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .pipeline-nodes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .p-node {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      transition: all 0.22s ease;
+    }
+    .p-node.good { border-color: rgba(16, 185, 129, 0.36); }
+    .p-node.bad { border-color: rgba(251, 113, 133, 0.36); }
+    .p-step {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .p-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .p-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .os-telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+
+    /* RUNE VAULT 2.0 MINI INTERACTIVE LOCK */
+    .rv-box {
+      background: #090c12;
+      color: #e7e5e4;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .rv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .rv-board-wrap {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+    }
+    .rv-port {
+      font-family: var(--mono);
+      font-size: 11px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      padding: 8px 5px;
+      border-radius: 8px;
+      background: #141923;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fbbf24;
+      text-align: center;
+    }
+    .rv-port.seal.unlocked {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #34d399;
+    }
+    .rv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-width: 248px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .rv-cell {
+      aspect-ratio: 1 / 1;
+      background: #121722;
+      border: 1px solid rgba(214, 211, 209, 0.18);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.16s ease;
+    }
+    .rv-cell:hover {
+      border-color: #e7e5e4;
+      transform: scale(1.03);
+    }
+    .rv-cell.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+    .rv-cell.lit {
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.26), #141923 75%);
+      border-color: #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.32);
+    }
+    .rv-cell svg {
+      width: 76%;
+      height: 76%;
+    }
+    .rv-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .rv-fire-btn {
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1c1202;
+    }
+    .rv-reset-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: #171d2b;
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .rv-ops-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+    }
+    .mini-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* PROJECTS EXPLORER TILE */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 14px;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .proj-card {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      transition: all 0.18s ease;
+    }
+    .proj-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      background: var(--surface-3);
+    }
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .proj-cat {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .proj-arrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .proj-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .proj-desc {
+      font-size: 12.2px;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* DOCTRINE & TERMINAL TILE */
+    .doctrine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+    .doc-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .doc-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .doc-body {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .terminal-box {
+      background: #06080d;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #64748b;
+    }
+    .term-run {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .term-lines {
+      line-height: 1.55;
+      min-height: 92px;
+      white-space: pre-wrap;
+    }
+
+    /* TIMELINE TILE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .tl-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tl-item:hover, .tl-item.open {
+      border-color: var(--border-strong);
+    }
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .tl-role {
+      font-size: 13.8px;
+      font-weight: 700;
+    }
+    .tl-co {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .tl-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .tl-kpi {
+      display: inline-block;
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-2);
+    }
+    .tl-details {
+      display: none;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.3px;
+      color: var(--text-muted);
+    }
+    .tl-item.open .tl-details { display: block; }
+    .tl-details li {
+      margin-left: 15px;
+      margin-bottom: 4px;
+    }
+
+    /* STACK & CONTACT TILE */
+    .radar-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 12px;
+      margin-bottom: 18px;
+    }
+    .rg-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .rg-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .contact-callout {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.76);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+    .modal-close {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .modal-sec {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .modal-sec h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 120;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: #10b981;
+      color: #03130d;
+      font-weight: 700;
+      font-size: 13px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }
+      .nav-links { display: none; }
+      .pipeline-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .projects-grid, .pipeline-nodes, .metrics-subgrid { grid-template-columns: 1fr; }
+      .tile { padding: 18px; }
+      .sys-id span.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP COMMAND BAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="sys-id">
+        <span class="pulse-dot"></span>
+        <span>OWEN.OS // v2026.12</span>
+        <span class="hide-sm">· HKG <strong id="hkClock">--:--:--</strong></span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#company-os" data-i18n="nav_os">Company OS</a>
+        <a href="#runevault" data-i18n="nav_rv">RuneVault 2.0</a>
+        <a href="#systems" data-i18n="nav_sys">Shipped Systems</a>
+        <a href="#timeline" data-i18n="nav_exp">Timeline</a>
+      </nav>
+
+      <div class="top-controls">
+        <button class="ctrl-pill" id="langBtn" title="Switch Language">🌐 繁中 / EN</button>
+        <button class="ctrl-pill" id="themeBtn" title="Switch Theme">◐ Theme</button>
+        <a class="ctrl-pill primary" href="Wong_Chi_Wang_Owen_Resume_2026.pdf" target="_blank" rel="noopener" data-i18n="nav_cv">📄 2-Page CV</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN BENTO GRID -->
+  <main class="container">
+    <div class="bento-grid">
+
+      <!-- TILE 1: HERO & AI ECOSYSTEM DOCK (8 cols) -->
+      <section class="tile span-8">
+        <div class="tile-kicker">
+          <span class="kicker-tag">● OPERATOR_PROFILE // HONG KONG</span>
+          <span>ID: TONY96128</span>
+        </div>
+
+        <div class="hero-badges">
+          <span class="status-chip" data-i18n="hero_avail">🟢 Open to AI Operations &amp; BizOps Lead Roles (HK Core / Hybrid)</span>
+          <span class="role-chip">6+ YRS OPS × AGENT ENGINEERING</span>
+        </div>
+
+        <h1 class="hero-title">
+          Wong Chi Wang, Owen<br />
+          <span class="grad" data-i18n="hero_sub">AI Operations &amp; Company OS Architect</span>
+        </h1>
+
+        <p class="hero-pitch" data-i18n="hero_pitch">
+          I turn fragmented departmental work across <strong>Sales, Supply Chain, Finance, HR, and Marketing</strong> into a unified <strong>"Company OS"</strong>—delivering <strong>one single-truth metric dashboard</strong> and eliminating routine manual tasks by shipping production AI workflows myself.
+        </p>
+
+        <div class="ai-dock-label" data-i18n="dock_label">⚡ Daily AI &amp; Agentic Production Stack (Click any tool to inspect how I deploy it)</div>
+        <div class="ai-dock" id="aiDock"></div>
+        <div class="ai-Inspector" id="aiInspector"></div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Wong_Chi_Wang_Owen_Resume_2026.pdf" target="_blank" rel="noopener" data-i18n="btn_pdf">📄 View / Download 2-Page CV (PDF)</a>
+          <button class="btn" id="copyEmailBtn">✉️ tony96128@gmail.com</button>
+          <a class="btn" href="https://wa.me/85256227009" target="_blank" rel="noopener">💬 +852 5622 7009</a>
+          <a class="btn" href="https://github.com/tony96128" target="_blank" rel="noopener">💻 GitHub (30+ Repos)</a>
+          <a class="btn" href="https://linkedin.com/in/owenwonglink" target="_blank" rel="noopener">🔗 LinkedIn</a>
+        </div>
+      </section>
+
+      <!-- TILE 2: VERIFIED IMPACT TELEMETRY (4 cols) -->
+      <section class="tile span-4">
+        <div class="tile-kicker">
+          <span class="kicker-tag">▲ VERIFIED_TELEMETRY</span>
+          <span>KPI_AUDIT: PASS</span>
+        </div>
+        <div class="metrics-subgrid">
+          <div class="metric-card">
+            <div class="metric-val">4.3×</div>
+            <div>
+              <div class="metric-label" data-i18n="m1_lbl">Monthly Sales Surge</div>
+              <div class="metric-sub" data-i18n="m1_sub">2,000 → 8,700 cans at Eve Bliss (CitySuper, Wellcome, ParknShop, 7-11)</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">+150%</div>
+            <div>
+              <div class="metric-label" data-i18n="m2_lbl">Platform Volume Growth</div>
+              <div class="metric-sub" data-i18n="m2_sub">Led 3-person BD team at FunNow; sustained 7–20% MoM growth</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">50+</div>
+            <div>
+              <div class="metric-label" data-i18n="m3_lbl">Retail &amp; F&amp;B Network</div>
+              <div class="metric-sub" data-i18n="m3_sub">Zero-touch Email → Telegram → Sheets → Auto-PO supply loop</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">0 hrs</div>
+            <div>
+              <div class="metric-label" data-i18n="m4_lbl">Routine Admin Goal</div>
+              <div class="metric-sub" data-i18n="m4_sub">30+ shipped AI/Ops repos replacing repetitive daily reporting</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TILE 3: INTERACTIVE COMPANY OS SWITCHBOARD (7 cols) -->
+      <section class="tile span-7" id="company-os">
+        <div class="tile-kicker">
+          <span class="kicker-tag">◆ CROSS_DEPARTMENTAL_OS // INTERACTIVE SIMULATOR</span>
+          <span>5 DEPARTMENTS LINKED</span>
+        </div>
+
+        <div class="os-header-row">
+          <h2 class="tile-title" data-i18n="os_title">How I Design Cross-Departmental Workflows</h2>
+          <div class="mode-switch">
+            <button class="mode-btn before" id="modeBefore" data-i18n="mode_before">🔴 Manual Chaos</button>
+            <button class="mode-btn after active" id="modeAfter" data-i18n="mode_after">🟢 Owen's Company OS</button>
+          </div>
+        </div>
+
+        <div class="dept-tabs" id="deptTabs"></div>
+
+        <div class="pipeline-stage">
+          <div class="pipeline-nodes" id="pipelineNodes"></div>
+          <div class="os-telemetry-bar" id="osTelemetry"></div>
+        </div>
+      </section>
+
+      <!-- TILE 4: RUNE VAULT 2.0 REBUILD & INTERACTIVE VAULT LOCK (5 cols) -->
+      <section class="tile span-5" id="runevault">
+        <div class="tile-kicker">
+          <span class="kicker-tag">★ REBORN_GAME_R&amp;D // OPS-GRADE QA</span>
+          <span>GODOT 4.8 + MULTI-AGENT</span>
+        </div>
+        <h2 class="tile-title" data-i18n="rv_title">RuneVault 2.0 Rebuild &amp; Multi-Agent Studio OS</h2>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;" data-i18n="rv_desc">
+          Rebuilt from <em>Overclock Circuit</em> using an industrial Operations discipline: headless automated QA scripts, 20-seed balance cohorts, and dual-AI zero-conflict work orders. <strong>Click two runes below to swap &amp; fire the beam:</strong>
+        </p>
+
+        <div class="rv-box">
+          <div class="rv-top">
+            <span id="rvStatus" style="color:#fbbf24;">🔒 SEAL LOCKED — Route beam from IN to SEAL</span>
+            <span id="rvSwaps" style="color:#94a3b8;">SWAPS: 0</span>
+          </div>
+          <div class="rv-board-wrap">
+            <div class="rv-port">🔥 IN (ROW 1)</div>
+            <div class="rv-grid" id="rvGrid"></div>
+            <div class="rv-port seal" id="rvSeal">🔒 VAULT SEAL</div>
+          </div>
+          <div class="rv-controls">
+            <button class="rv-reset-btn" id="rvResetBtn">↺ Reset Board</button>
+            <button class="rv-fire-btn" id="rvFireBtn">⚡ FIRE BEAM (發射驗收)</button>
+          </div>
+        </div>
+
+        <div class="rv-ops-tags">
+          <span class="mini-tag">headless qa_logic / qa_ui</span>
+          <span class="mini-tag">20-Seed Cohort Audit</span>
+          <span class="mini-tag">DX12/OpenGL Auto-Detect</span>
+          <span class="mini-tag">CBR Zero-Conflict SOP</span>
+          <span class="mini-tag">Excel → Godot 1-Click Sync</span>
+        </div>
+      </section>
+
+      <!-- TILE 5: SHIPPED SYSTEMS EXPLORER (8 cols) -->
+      <section class="tile span-8" id="systems">
+        <div class="tile-kicker">
+          <span class="kicker-tag">▣ SHIPPED_SYSTEMS_MATRIX // CLICK FOR ARCHITECTURE</span>
+          <span>30+ GITHUB &amp; CLIENT REPOS</span>
+        </div>
+        <h2 class="tile-title" data-i18n="sys_title">Production Systems, Agents &amp; Full-Stack Tools</h2>
+        <div class="filter-row" id="projFilters"></div>
+        <div class="projects-grid" id="projGrid"></div>
+      </section>
+
+      <!-- TILE 6: OPERATIONAL DOCTRINE & LIVE PREFLIGHT CONSOLE (4 cols) -->
+      <section class="tile span-4">
+        <div class="tile-kicker">
+          <span class="kicker-tag">⚙ OPERATING_DOCTRINE</span>
+          <span>ZERO_ASSUMPTION</span>
+        </div>
+        <h2 class="tile-title" data-i18n="doc_heading">How I Operate</h2>
+
+        <div class="doctrine-list">
+          <div class="doc-item">
+            <div class="doc-title"><span>01 //</span> <span data-i18n="d1_t">Verify, Don't Assume</span></div>
+            <div class="doc-body" data-i18n="d1_b">Every automation ships with an API read-back, simulation harness, or before/after KPI measurement—"should work" isn't evidence.</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-title"><span>02 //</span> <span data-i18n="d2_t">One Single-Truth Number</span></div>
+            <div class="doc-body" data-i18n="d2_b">Connect HR, Sales, Marketing, Warehouse, and Finance so leadership sees one unified live metric instead of five conflicting spreadsheets.</div>
+          </div>
+          <div class="doc-item">
+            <div class="doc-title"><span>03 //</span> <span data-i18n="d3_t">Stay Through Rollout</span></div>
+            <div class="doc-body" data-i18n="d3_b">A tool is only done when non-technical colleagues actually adopt it daily and routine manual admin drops to zero.</div>
+          </div>
+        </div>
+
+        <div class="terminal-box">
+          <div class="term-head">
+            <span>preflight_audit.py</span>
+            <button class="term-run" id="runAuditBtn">▶ Run Audit</button>
+          </div>
+          <div class="term-lines" id="termLines">[READY] Click "Run Audit" to verify Company OS &amp; Multi-Agent SOP health...</div>
+        </div>
+      </section>
+
+      <!-- TILE 7: INTERACTIVE CAREER TIMELINE (7 cols) -->
+      <section class="tile span-7" id="timeline">
+        <div class="tile-kicker">
+          <span class="kicker-tag">▤ COMMERCIAL_TRACK_RECORD // 2020 – PRESENT</span>
+          <span>CLICK ANY ROLE TO EXPAND</span>
+        </div>
+        <h2 class="tile-title" data-i18n="tl_title">Operations, Commercial Growth &amp; AI Rollout History</h2>
+        <div class="timeline" id="timelineList"></div>
+      </section>
+
+      <!-- TILE 8: TECH RADAR & DIRECT HIRE CALLOUT (5 cols) -->
+      <section class="tile span-5">
+        <div class="tile-kicker">
+          <span class="kicker-tag">◈ FULL_STACK_RADAR &amp; NEXT_ROLE</span>
+          <span>CANTONESE · ENGLISH · MANDARIN</span>
+        </div>
+        <h2 class="tile-title" data-i18n="radar_title">Capabilities &amp; Role Fit</h2>
+
+        <div class="radar-groups">
+          <div>
+            <div class="rg-title">AI Agents, Models &amp; Orchestration</div>
+            <div class="rg-tags">
+              <span class="mini-tag">Google Antigravity</span>
+              <span class="mini-tag">Claude &amp; Claude Code</span>
+              <span class="mini-tag">Google Gemini API</span>
+              <span class="mini-tag">OpenAI GPT / Codex</span>
+              <span class="mini-tag">Local Qwen (llama.cpp)</span>
+              <span class="mini-tag">MCP Servers</span>
+              <span class="mini-tag">BrowserOS / Playwright</span>
+              <span class="mini-tag">ComfyUI &amp; Wan 2.2</span>
+              <span class="mini-tag">RAG &amp; Guardrails</span>
+            </div>
+          </div>
+          <div>
+            <div class="rg-title">Company OS &amp; Engineering</div>
+            <div class="rg-tags">
+              <span class="mini-tag">Google Workspace / Sheets API</span>
+              <span class="mini-tag">Notion</span>
+              <span class="mini-tag">Discord / Telegram / WhatsApp</span>
+              <span class="mini-tag">Python</span>
+              <span class="mini-tag">SQL / SQLite</span>
+              <span class="mini-tag">TypeScript / Next.js</span>
+              <span class="mini-tag">FastAPI / Flask</span>
+              <span class="mini-tag">Cloudflare Workers &amp; Tunnels</span>
+              <span class="mini-tag">C# / .NET / Godot 4.8</span>
+            </div>
+          </div>
+          <div>
+            <div class="rg-title">Business Operations &amp; Commercial</div>
+            <div class="rg-tags">
+              <span class="mini-tag">Cross-Dept SOP Design</span>
+              <span class="mini-tag">Executive BI Dashboards</span>
+              <span class="mini-tag">Order-to-Payment &amp; Auto-PO</span>
+              <span class="mini-tag">GPM &amp; Cost Engineering</span>
+              <span class="mini-tag">Tier-1 KAM</span>
+              <span class="mini-tag">Google/Meta CPA/CPC &amp; SEO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-callout">
+          <div style="font-weight:800; font-size:14.5px; margin-bottom:5px;" data-i18n="hire_head">🎯 Target Next Move (Hong Kong)</div>
+          <p style="font-size:12.3px; color:var(--text-muted); margin-bottom:12px;" data-i18n="hire_body">
+            Seeking <strong>AI Operations Manager / BizOps Lead / Head of Operations &amp; Systems</strong> roles in accessible core urban districts (HK Island / Kowloon MTR) or Hybrid teams where I can partner across every department to build scalable AI operating systems.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a class="btn btn-primary" style="padding:8px 14px; font-size:12.5px;" href="mailto:tony96128@gmail.com">✉️ Email Owen</a>
+            <a class="btn" style="padding:8px 14px; font-size:12.5px;" href="Wong_Chi_Wang_Owen_Resume_2026.pdf" target="_blank" rel="noopener">📄 PDF Resume</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ARCHITECTURE MODAL -->
+  <div class="modal-backdrop" id="projModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+        <span class="kicker-tag" id="mCat" style="font-family:var(--mono); font-size:11.5px;"></span>
+        <button class="modal-close" id="modalCloseBtn">✕ ESC</button>
+      </div>
+      <h3 id="mTitle" style="font-size:21px; font-weight:800; margin-bottom:6px;"></h3>
+      <p id="mSum" style="font-size:13.5px; color:var(--text-muted);"></p>
+      <div class="modal-sec">
+        <h4>Bottleneck / Operational Challenge</h4>
+        <p id="mProb" style="font-size:13px;"></p>
+      </div>
+      <div class="modal-sec">
+        <h4>System Architecture &amp; Cross-Departmental Flow</h4>
+        <p id="mArch" style="font-size:13px;"></p>
+      </div>
+      <div class="modal-sec">
+        <h4>Verified Outcome &amp; Stack</h4>
+        <p id="mOut" style="font-size:13px; margin-bottom:8px;"></p>
+        <div id="mTags" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied tony96128@gmail.com to clipboard!</div>
+
+  <script>
+    // 1. Cursor Spotlight on Bento Tiles
+    document.querySelectorAll('.tile').forEach(tile => {
+      tile.addEventListener('mousemove', e => {
+        const r = tile.getBoundingClientRect();
+        tile.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        tile.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // 2. Live Hong Kong Clock
+    function tickClock() {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Hong_Kong',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(now);
+      document.getElementById('hkClock').textContent = fmt;
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    // 3. Language Dictionary (EN & 粵/繁中)
+    let lang = 'en';
+    const I18N = {
+      en: {
+        nav_os: 'Company OS', nav_rv: 'RuneVault 2.0', nav_sys: 'Shipped Systems', nav_exp: 'Timeline', nav_cv: '📄 2-Page CV',
+        hero_avail: '🟢 Open to AI Operations & BizOps Lead Roles (HK Core / Hybrid)',
+        hero_sub: 'AI Operations & Company OS Architect',
+        hero_pitch: 'I turn fragmented departmental work across <strong>Sales, Supply Chain, Finance, HR, and Marketing</strong> into a unified <strong>"Company OS"</strong>—delivering <strong>one single-truth metric dashboard</strong> and eliminating routine manual tasks by shipping production AI workflows myself.',
+        dock_label: '⚡ Daily AI & Agentic Production Stack (Click any tool to inspect how I deploy it)',
+        btn_pdf: '📄 View / Download 2-Page CV (PDF)',
+        m1_lbl: 'Monthly Sales Surge', m1_sub: '2,000 → 8,700 cans at Eve Bliss (CitySuper, Wellcome, ParknShop, 7-11)',
+        m2_lbl: 'Platform Volume Growth', m2_sub: 'Led 3-person BD team at FunNow; sustained 7–20% MoM growth',
+        m3_lbl: 'Retail & F&B Network', m3_sub: 'Zero-touch Email → Telegram → Sheets → Auto-PO supply loop',
+        m4_lbl: 'Routine Admin Target', m4_sub: '30+ shipped AI/Ops repos replacing repetitive daily reporting',
+        os_title: 'How I Design Cross-Departmental Workflows',
+        mode_before: '🔴 Manual Chaos', mode_after: "🟢 Owen's Company OS",
+        rv_title: 'RuneVault 2.0 Rebuild & Multi-Agent Studio OS',
+        rv_desc: 'Rebuilt from <em>Overclock Circuit</em> using an industrial Operations discipline: headless automated QA scripts, 20-seed balance cohorts, and dual-AI zero-conflict work orders. <strong>Click two runes below to swap &amp; fire the beam:</strong>',
+        sys_title: 'Production Systems, Agents & Full-Stack Tools',
+        doc_heading: 'How I Operate',
+        d1_t: "Verify, Don't Assume", d1_b: 'Every automation ships with an API read-back, simulation harness, or before/after KPI measurement—"should work" isn\'t evidence.',
+        d2_t: 'One Single-Truth Number', d2_b: 'Connect HR, Sales, Marketing, Warehouse, and Finance so leadership sees one unified live metric instead of five conflicting spreadsheets.',
+        d3_t: 'Stay Through Rollout', d3_b: 'A tool is only done when non-technical colleagues actually adopt it daily and routine manual admin drops to zero.',
+        tl_title: 'Operations, Commercial Growth & AI Rollout History',
+        radar_title: 'Capabilities & Role Fit',
+        hire_head: '🎯 Target Next Move (Hong Kong)',
+        hire_body: 'Seeking <strong>AI Operations Manager / BizOps Lead / Head of Operations & Systems</strong> roles in accessible core urban districts (HK Island / Kowloon MTR) or Hybrid teams where I can partner across every department to build scalable AI operating systems.'
+      },
+      zh: {
+        nav_os: '企業 OS 架構', nav_rv: '符文地窖 2.0', nav_sys: '實戰系統庫', nav_exp: '職涯實績', nav_cv: '📄 雙頁履歷 PDF',
+        hero_avail: '🟢 正尋找香港市區核心／Hybrid 嘅 AI Operations & BizOps 主管崗位',
+        hero_sub: 'AI 營運架構師 ＆ 跨部門 Company OS 制定者',
+        hero_pitch: '擅長落場診斷 <strong>Sales、採購物流、Finance、HR（人事部）同 Marketing</strong> 嘅流程樽頸，串聯所有平台建立全公司 <strong>「Company OS」</strong>——用 AI Dashboard 為老闆<strong>「呈現一條數」</strong>，並親手寫出自動化系統，徹底消滅日常恆常性人手工作。',
+        dock_label: '⚡ 主力 AI 模型與自動化軍火庫（撳任何一個工具睇我點樣落場用）',
+        btn_pdf: '📄 預覽／下載 2 頁完整英文履歷 (PDF)',
+        m1_lbl: '月銷量暴增 4.3 倍', m1_sub: 'Eve Bliss 月銷由 2,000 升至 8,700 罐（進駐百佳/惠康/CitySuper/7-11）',
+        m2_lbl: '平台業績增長 +150%', m2_sub: 'FunNow 帶領 3 人 BD 團隊，結合廣告數據維持每月 7–20% 增長',
+        m3_lbl: '50+ 零售餐飲夥伴網絡', m3_sub: '五味雜陳全自動 Email 分單 → Telegram 派單 → 實時庫存 → 自動出 PO',
+        m4_lbl: '零恆常重複人手目標', m4_sub: '累積交付 30+ 個 AI / 營運系統專案，唔使等 IT 排期直接落地',
+        os_title: '我點樣同唔同 Department 制定零摩擦工作流',
+        mode_before: '🔴 傳統人手樽頸', mode_after: '🟢 Owen 企業級 AI OS',
+        rv_title: '《符文地窖 RuneVault 2.0》重生重製 ＆ 多 Agent 協作治理',
+        rv_desc: '將《Overclock Circuit》全面重構成 2.0：引入營運級 Headless 自動 QA 驗收、20 組固定種子平衡性對照實驗及雙 AI 零衝突工單協議。<strong>即管撳下面兩格符文換位，再撳發射光束開鎖：</strong>',
+        sys_title: '已落地商業系統、AI Agent ＆ 全棧工具庫',
+        doc_heading: '我嘅營運鐵律',
+        d1_t: '實測驗收，拒絕「應該得」', d1_b: '每個自動化流程必備 API 回讀核對、離線模擬或前後 KPI 對比，確保零漏單、零爛數。',
+        d2_t: '全公司呈現「一條數」', d2_b: '打通 Google Drive/Sheets、Notion、Discord 同業務後台，令管理層同各部門睇同一套實時真相數據。',
+        d3_t: '包辦落地直到同事真係識用', d3_b: '工具寫完唔算完，重新制定部門 SOP、教識前線同事每日順手用、真正減省人手成本先算交付。',
+        tl_title: '商業營運、業績增長與 AI 系統落地歷程',
+        radar_title: '技術雷達與理想崗位方向',
+        hire_head: '🎯 下一站目標（香港核心區／Hybrid）',
+        hire_body: '現職因通勤距離過遠計劃轉職，希望加入位於<strong>港島／九龍地鐵核心區或支援 Hybrid</strong> 嘅團隊，擔任 <strong>AI Operations Manager / BizOps Lead</strong>，幫公司各部門打通系統與 AI 工作流。'
+      }
+    };
+
+    // 4. AI Stack Dock Data
+    const AI_TOOLS = [
+      { name: '🚀 Google Antigravity', featured: true,
+        en: 'Google Antigravity: My primary agentic engineering command center—orchestrating multi-step full-stack builds, subagent research, automated QA audits, and live system deployments.',
+        zh: 'Google Antigravity：我最核心嘅 Agentic 開發與營運指揮台——用嚟統籌多步驟全棧系統開發、跨檔案審計、自動化 QA 驗收同快速部署。' },
+      { name: '🧠 Claude & Claude Code', featured: true,
+        en: 'Claude / Claude Code: Enforces CLAUDE.md & AGENTS.md repository governance, refactors backend/frontend architecture, and powers high-accuracy document & order classification.',
+        zh: 'Claude & Claude Code：配合 CLAUDE.md 同 AGENTS.md 權限協議做大型代碼重構、跨部門工單審計，以及高準確度商業電郵／訂單語義判斷。' },
+      { name: '✨ Google Gemini API', featured: true,
+        en: 'Google Gemini & AI Studio: Powers multimodal field analysis, long-context KPI synthesis across Google Workspace, and bilingual zh/en operational interfaces.',
+        zh: 'Google Gemini & AI Studio：結合 Google Workspace 長文本與多模態能力，將跨部門複雜報表同前線資料快速提煉成管理層「一條數」摘要。' },
+      { name: '⚙️ OpenAI (GPT / Codex)',
+        en: 'OpenAI GPT & Codex APIs: Structured JSON extraction, automated CRM pipeline summaries, and customer-facing conversational product recommenders.',
+        zh: 'OpenAI GPT & Codex API：負責結構化 JSON 訂單抽取、CRM 自動生成管理層戰報，以及雙語產品推薦互動工具。' },
+      { name: '🔌 MCP Servers', featured: true,
+        en: 'Model Context Protocol (MCP): Built custom MCP bridges exposing live software state and action execution tools (sts2-mcp, stardew-ai, workspace & web connectors).',
+        zh: '自建 MCP Server：親手開發 Model Context Protocol 伺服器，令 AI Agent 可以直接讀取軟件實時狀態並執行複雜操作。' },
+      { name: '🖥️ Local Qwen (llama.cpp)',
+        en: 'Self-Hosted Open-Weight LLMs (Qwen4 / llama.cpp + FastAPI + Cloudflare Tunnel): Zero-API-cost high-throughput batch classification and private internal agent execution.',
+        zh: '本地私有化部署（Qwen4 / llama.cpp + FastAPI + Cloudflare Tunnel）：零 API 成本跑高吞吐量批量分類，保障公司內部敏感數據私隱。' },
+      { name: '🌐 BrowserOS / Playwright',
+        en: 'BrowserOS / Playwright / Camoufox: Automated cross-portal data scraping, legacy web system bridging without APIs, and end-to-end UI regression checks.',
+        zh: 'BrowserOS / Playwright / Camoufox：針對無開放 API 嘅舊式供應商或客戶後台，用瀏覽器自動化無縫打通數據流。' },
+      { name: '🎨 ComfyUI + Wan 2.2',
+        en: 'ComfyUI, Wan 2.2 & FFmpeg: Node-based visual and short-video production graphs—shipping all brand posters, event visuals, and TTS/subtitled video reels in-house.',
+        zh: 'ComfyUI + Wan 2.2 + FFmpeg：節點式圖像與短片自動生產流，唔使外判 Agency 都可以一個人包辦高品質活動海報同宣傳片。' },
+      { name: '📊 Google Workspace + Notion + Discord', featured: true,
+        en: 'Company OS Glue (Drive, Sheets API, Gmail, Notion, Discord, Telegram): Connects every human department into real-time automated alerts, triggers, and live dashboards.',
+        zh: '企業 OS 中樞（Google Drive/Sheets API、Notion、Discord、Telegram）：將人事部、Sales、倉務、Marketing 全部串連成零延遲自動化工作流。' }
+    ];
+
+    let activeToolIdx = 0;
+    function renderAiDock() {
+      const dock = document.getElementById('aiDock');
+      dock.innerHTML = '';
+      AI_TOOLS.forEach((t, idx) => {
+        const b = document.createElement('button');
+        b.className = 'ai-pill' + (t.featured ? ' featured' : '') + (idx === activeToolIdx ? ' active' : '');
+        b.textContent = t.name;
+        b.onclick = () => { activeToolIdx = idx; renderAiDock(); };
+        dock.appendChild(b);
+      });
+      document.getElementById('aiInspector').textContent = AI_TOOLS[activeToolIdx][lang];
+    }
+
+    // 5. Interactive Company OS Switchboard Data
+    let osMode = 'after'; // 'before' | 'after'
+    let activeDept = 0;
+    const DEPTS = [
+      {
+        tab_en: '🏢 Whole Company OS', tab_zh: '🏢 全公司 OS 一條數',
+        before: [
+          { s: '01 / SILOS', n_en: 'Scattered Files', n_zh: '資料散落各處', d_en: 'Sales in WhatsApp, HR in folders, stock in local Excel.', d_zh: 'Sales 數喺 WhatsApp，人事檔案四散，庫存靠本機 Excel。' },
+          { s: '02 / CHASE', n_en: 'Status Meetings', n_zh: '每日開會追進度', d_en: 'Managers spend hours chasing updates across teams.', d_zh: '主管每日花幾個鐘逐個部門問數、對進度。' },
+          { s: '03 / DRIFT', n_en: 'Conflicting Numbers', n_zh: '各部門數目唔對', d_en: 'Marketing, Sales & Finance report three different totals.', d_zh: 'Marketing、Sales 同財務各自報三條唔同嘅數。' },
+          { s: '04 / DELAY', n_en: 'Weekly Manual Deck', n_zh: '每週人手砌報表', d_en: 'Decisions lag 5–7 days behind actual operations.', d_zh: '老闆睇到報表時已經滯後一星期，錯失決策時機。' }
+        ],
+        after: [
+          { s: '01 / INGEST', n_en: 'Google Workspace Hub', n_zh: 'Google 全家桶打通', d_en: 'Drive, Gmail, Sheets API & POS streams unified via Python.', d_zh: 'Drive、Gmail、Sheets API 同 POS 數據經 API 自動匯聚。' },
+          { s: '02 / GOVERN', n_en: 'Notion + SOP Hub', n_zh: 'Notion 跨部門 SOP', d_en: 'HR, Sales & Marketing follow clear permissions & templates.', d_zh: 'HR、Sales、Marketing 按清晰權限與標準模版運作。' },
+          { s: '03 / NOTIFY', n_en: 'Discord / TG Alerts', n_zh: 'Discord / TG 即時戰報', d_en: 'AI bots push 3-line action digests & exception alerts.', d_zh: 'AI 自動推送 3 行白話進度戰報同異常提醒去群組。' },
+          { s: '04 / TRUTH', n_en: 'AI Single-Truth BI', n_zh: '管理層「一條數」看板', d_en: 'Live revenue, GPM, ROI & stock in one executive dashboard.', d_zh: '營收、毛利 GPM、廣告 ROI 同庫存實時呈現同一條數。' }
+        ],
+        tel_before_en: 'LATENCY: 3–7 Days Lag | MANUAL ADMIN: ~18 hrs/wk | DATA ACCURACY: Fragmented',
+        tel_after_en: 'LATENCY: Real-Time (< 5s API) | MANUAL ADMIN: 0 Routine Hrs | SOURCE OF TRUTH: 100% Unified',
+        tel_before_zh: '數據延遲：滯後 3–7 日 ｜ 恆常人手對數：每週 ~18 小時 ｜ 準確度：各部門口徑不一',
+        tel_after_zh: '數據延遲：實時同步 (< 5 秒) ｜ 恆常人手砌表：0 小時 ｜ 決策口徑：100% 全公司一條數'
+      },
+      {
+        tab_en: '📦 Supply Chain & Auto-PO', tab_zh: '📦 訂單分流與自動採購',
+        before: [
+          { s: '01 / INBOX', n_en: 'Manual Email Reading', n_zh: '人手逐封睇 Email', d_en: 'Staff read mixed inbox & copy-paste customer orders.', d_zh: '文員逐封開信分邊封係客單，人手 Copy & Paste 入單。' },
+          { s: '02 / HANDOFF', n_en: 'Missed Warehouse Info', n_zh: '倉務漏單／遲派單', d_en: 'Next-day manual packing list sent to logistics.', d_zh: '隔日先人手執出貨單畀倉務，容易漏單或發錯貨。' },
+          { s: '03 / STOCK', n_en: 'Stale Stock Count', n_zh: '庫存數字過時', d_en: 'Inventory only updated after month-end physical count.', d_zh: '月底盤點先知賣淨幾多，經常超賣或積壓。' },
+          { s: '04 / SHORTAGE', n_en: 'Sudden Stockouts', n_zh: '斷原料急忙補貨', d_en: 'Raw materials run dry before anyone places supplier POs.', d_zh: '發現唔夠原料先臨急落單，影響 50+ 合作商戶供貨。' }
+        ],
+        after: [
+          { s: '01 / AI TRIAGE', n_en: 'LLM Order Classifier', n_zh: 'AI 自動識讀分單', d_en: 'AI reads incoming emails & routes orders to right backend.', d_zh: 'AI 自動讀取電郵判斷客單，精準分流去對應公司後台。' },
+          { s: '02 / DISPATCH', n_en: 'Telegram Fulfillment', n_zh: 'Telegram 自動派貨單', d_en: 'Daily shipping manifest pushed automatically to warehouse.', d_zh: '系統自動整合每日出貨清單，即時推送到倉務 Telegram。' },
+          { s: '03 / LIVE SYNC', n_en: 'Sheets API + SQL Stock', n_zh: '實時扣減庫存與 GPM', d_en: 'Every order updates stock & SQL gross margin live.', d_zh: '每落一單即時經 API 更新庫存同 SQL 產品毛利矩陣。' },
+          { s: '04 / AUTO-PO', n_en: 'Autonomous Supplier PO', n_zh: '低水位自動向供應商落 PO', d_en: 'Breaching safety thresholds auto-places supplier orders.', d_zh: '原料低過安全水位即自動生成並向供應商發出採購單。' }
+        ],
+        tel_before_en: 'DISPATCH SPEED: Next-Day | STOCKOUT RISK: High | PARTNER CAPACITY: Bottlenecked at ~15',
+        tel_after_en: 'DISPATCH SPEED: Instant Telegram Push | STOCKOUTS: Prevented via Auto-PO | SCALED TO: 50+ Partners',
+        tel_before_zh: '派單速度：隔日人手整理 ｜ 斷貨風險：高 ｜ 支撐商戶上限：~15 間已爆煲',
+        tel_after_zh: '派單速度：即時自動推 Telegram ｜ 斷貨風險：自動出 PO 預警 ｜ 輕鬆支撐：50+ 零售餐飲夥伴'
+      },
+      {
+        tab_en: '📈 Sales, KAM & Finance', tab_zh: '📈 Sales / 大客對數 / CRM',
+        before: [
+          { s: '01 / PIPELINE', n_en: 'Blind BD Progress', n_zh: 'BD 跟單進度唔透明', d_en: 'Reps write manual end-of-week text summaries.', d_zh: '同事每逢星期五先手寫 Report，主管難即時支援。' },
+          { s: '02 / RETAIL PO', n_en: 'Supermarket Paperwork', n_zh: '連鎖超市繁複單據', d_en: 'Tracking POs, consignment & invoices by hand.', d_zh: '百佳/惠康/7-11/CitySuper 批發、寄賣同賬期人手核對極易錯。' },
+          { s: '03 / ADS', n_en: 'Disconnected Marketing', n_zh: '廣告同銷售脫節', d_en: 'Ad spend not tied to BD channel conversion.', d_zh: 'Google/Meta 廣告投放同 BD 簽客轉化無掛鈎。' },
+          { s: '04 / FINANCE', n_en: ' painful Reconciliation', n_zh: '月底追數對數痛苦', d_en: 'Finance chases missing invoices across accounts.', d_zh: 'Finance 月底逐張單問 Sales 收咗錢未。' }
+        ],
+        after: [
+          { s: '01 / AUTO-CRM', n_en: 'Self-Built BD CRM', n_zh: '自建自動化 BD CRM', d_en: 'Captures every deal stage & auto-generates leadership reports.', d_zh: '捕捉每位 BD Pipeline，系統自動出管理層報表免手寫。' },
+          { s: '02 / O2P LOOP', n_en: 'Order-to-Payment API', n_zh: 'Order-to-Payment 追蹤', d_en: 'Tracks PO → Delivery → Invoice → Settlement across chains.', d_zh: 'Google Sheets API 全程追蹤落單、出貨、開票到收款。' },
+          { s: '03 / GROWTH', n_en: 'CPA/CPC × BD Alignment', n_zh: 'Marketing 數據聯動 BD', d_en: 'Funnel bottlenecks & SEO guide BD merchant targeting.', d_zh: '睇實 CPA/CPM/CPC 同 SEO 數據指導 BD 精準攻堅高轉化渠道。' },
+          { s: '04 / RESULTS', n_en: '4.3× & +150% Growth', n_zh: '4.3× 及 +150% 業績實證', d_en: 'Proven commercial lift at Eve Bliss & FunNow Group.', d_zh: '喺 Eve Bliss (4.3倍) 同 FunNow (+150%) 驗證高增長。' }
+        ],
+        tel_before_en: 'REPORTING: Manual Friday Writing | AR RECONCILIATION: Multi-day Chase | VISIBILITY: Delayed',
+        tel_after_en: 'REPORTING: Zero-Writing Auto-CRM | RECONCILIATION: Live Order-to-Payment | GROWTH: 4.3x & +150%',
+        tel_before_zh: '銷售匯報：每週手寫 Report ｜ 財務對數：月底來回追單 ｜ 渠道能見度：滯後',
+        tel_after_zh: '銷售匯報：CRM 自動生成 ｜ 財務對數：Order-to-Payment 實時清冊 ｜ 實證增長：4.3× 及 +150%'
+      },
+      {
+        tab_en: '👥 HR, POS & Field Ops', tab_zh: '👥 人事 / 門市 POS / 前線報告',
+        before: [
+          { s: '01 / POS', n_en: 'Rigid Expensive SaaS', n_zh: '死板昂貴月費 POS', d_en: 'Off-the-shelf POS hides raw margin & staffing insights.', d_zh: '坊間月費 POS 改唔到流程，拎唔到實時毛利同人效數。' },
+          { s: '02 / FIELD', n_en: 'Messy Photo Chats', n_zh: '前線相片散落群組', d_en: 'Before/after inspection photos dumped in WhatsApp.', d_zh: '前線巡場或驗收前後對比相亂掟落群組，砌 PDF 極花時間。' },
+          { s: '03 / HR', n_en: 'Ad-hoc Onboarding', n_zh: '新人培訓靠口傳', d_en: 'Repeated verbal explanations & inconsistent shifts.', d_zh: '每次請新人重複口講，排更同執行標準無紀錄。' },
+          { s: '04 / DESIGN', n_en: 'Slow External Agency', n_zh: '等外判設計排期', d_en: 'Weeks and high fees for event posters & menus.', d_zh: '搞活動整海報、改 Menu 要等外判設計師兼收貴價。' }
+        ],
+        after: [
+          { s: '01 / AI POS', n_en: '2 Custom POS Systems', n_zh: 'AI 自建兩套專屬 POS', d_en: 'Cloudflare Edge + Flask/SQLite POS driving daily SOPs.', d_zh: '自建 Edge + SQLite POS，實時銷售直接指導備料與人手排更。' },
+          { s: '02 / SNAPLOG', n_en: 'SnapLog iOS PDF App', n_zh: 'SnapLog iOS 自動報告', d_en: 'Turns field Before/After photos into clean PDF reports.', d_zh: '前線影完 Before/After 即喺 iOS 一鍵生成標準 PDF 驗收報告。' },
+          { s: '03 / HR OS', n_en: 'Structured HR & SOPs', n_zh: 'HR 知識庫與標準化', d_en: 'Notion playbooks + Google Drive automated filing.', d_zh: '建立 Notion 崗位手冊＋Google Drive 自動歸檔與考勤流程。' },
+          { s: '04 / IN-HOUSE AI', n_en: 'ComfyUI Visual Studio', n_zh: 'AI 視覺素材自給自足', d_en: 'All event posters & bilingual web tools shipped in-house.', d_zh: 'ComfyUI + AI 工具包辦全套活動視覺同雙語互動網頁，零外判費。' }
+        ],
+        tel_before_en: 'AGENCY & SAAS COST: High | FIELD PDF REPORT: 45 min manual layout | VENUE P&L: Loss-making',
+        tel_after_en: 'EXTERNAL AGENCY COST: $0 | FIELD PDF REPORT: < 30 sec on iOS | VENUE OUTCOME: HK$250K/mo & Turnaround',
+        tel_before_zh: '外判與系統費：高昂 ｜ 前線砌一份 PDF 報告：45 分鐘 ｜ 門市損益：缺乏實時控制',
+        tel_after_zh: '外判設計與開發費：$0 ｜ SnapLog 出報告：< 30 秒 ｜ 實戰成果：月收 $250K 及台南店轉虧為盈'
+      },
+      {
+        tab_en: '🤖 Multi-Agent R&D SOP', tab_zh: '🤖 多 AI 零衝突工程治理',
+        before: [
+          { s: '01 / COLLISION', n_en: 'Merge Conflicts', n_zh: '多人／多 AI 改爛檔', d_en: 'Agents overwrite shared files and break builds.', d_zh: '多個 AI 或成員同時改同一份檔，成日撞 Git conflict 爛 Build。' },
+          { s: '02 / DRIFT', n_en: 'Spreadsheet Desync', n_zh: '企劃 Excel 同程式脫節', d_en: 'Designers edit Excel; devs manually re-type values.', d_zh: '企劃改完 Excel 數值，工程師又要人手抄多次入系統。' },
+          { s: '03 / QA', n_en: 'Manual Clicking QA', n_zh: '純靠人手試玩搵 Bug', d_en: 'Slow, subjective testing misses edge-case regressions.', d_zh: '每次改嘢靠人手開機慢慢試，漏驗邊界 Bug 兼無客觀數據。' },
+          { s: '04 / SYNC', n_en: 'Long Technical Logs', n_zh: '冗長技術 Log 無人睇', d_en: 'Stakeholders cannot read raw commit dumps.', d_zh: '非技術部門睇唔明幾百行 Commit log，溝通斷層。' }
+        ],
+        after: [
+          { s: '01 / PROTOCOL', n_en: 'Partitioned Outboxes', n_zh: '零重疊分區發件箱＋工單', d_en: 'from_code / from_art locks + CBR cross-team tickets (0% conflict).', d_zh: '嚴格鎖定讀寫邊界＋CBR 跨區工單制，實現 0% 合併衝突。' },
+          { s: '02 / GATES', n_en: 'Red/Yellow/Green Audit', n_zh: '紅黃綠燈＋自動預檢腳本', d_en: 'preflight_check.py enforces scope before any PR merge.', d_zh: 'preflight_check.py 自動審計權限邊界，紅燈改動自動煞掣。' },
+          { s: '03 / DATA PIPE', n_en: '1-Click Excel → Engine', n_zh: 'Excel 一鍵同步入引擎', d_en: 'Non-engineers update Excel tables & sync straight to build.', d_zh: '非工程人員改完 Excel 表一撳即同步入系統，零人手抄寫。' },
+          { s: '04 / HEADLESS', n_en: 'Headless QA + 3-Line Digest', n_zh: 'Headless 驗收＋3 行 Discord 戰報', d_en: '20-seed simulations + concise 3-line Discord status reports.', d_zh: '自動跑 20 種對照測試，並自動出「3 行白話戰報」貼入 Discord。' }
+        ],
+        tel_before_en: 'MERGE CONFLICTS: Frequent | QA CYCLE: Hours of manual play | TEAM SYNC: Noisy logs',
+        tel_after_en: 'MERGE CONFLICTS: 0% (AGENTS.md v1.1) | QA: Automated Headless CLI | SYNC: 3-Line Discord Digest',
+        tel_before_zh: '檔案衝突率：經常撞檔 ｜ 驗收耗時：數小時人手測試 ｜ 跨組同步：技術術語難明',
+        tel_after_zh: '檔案衝突率：0% (AGENTS.md v1.1) ｜ 驗收：Headless 秒級自動跑完 ｜ 同步：3 行白話 Discord 戰報'
+      }
+    ];
+
+    function renderOS() {
+      const tabsEl = document.getElementById('deptTabs');
+      tabsEl.innerHTML = '';
+      DEPTS.forEach((d, idx) => {
+        const b = document.createElement('button');
+        b.className = 'dept-tab' + (idx === activeDept ? ' active' : '');
+        b.textContent = lang === 'en' ? d.tab_en : d.tab_zh;
+        b.onclick = () => { activeDept = idx; renderOS(); };
+        tabsEl.appendChild(b);
+      });
+
+      document.getElementById('modeBefore').classList.toggle('active', osMode === 'before');
+      document.getElementById('modeAfter').classList.toggle('active', osMode === 'after');
+
+      const cur = DEPTS[activeDept];
+      const list = osMode === 'after' ? cur.after : cur.before;
+      const nodesEl = document.getElementById('pipelineNodes');
+      nodesEl.innerHTML = '';
+      list.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-node ' + (osMode === 'after' ? 'good' : 'bad');
+        div.innerHTML = `
+          <div class="p-step">${item.s}</div>
+          <div class="p-name">${lang === 'en' ? item.n_en : item.n_zh}</div>
+          <div class="p-desc">${lang === 'en' ? item.d_en : item.d_zh}</div>
+        `;
+        nodesEl.appendChild(div);
+      });
+
+      const telKey = `tel_${osMode}_${lang}`;
+      const telEl = document.getElementById('osTelemetry');
+      telEl.style.color = osMode === 'after' ? 'var(--accent-2)' : 'var(--rose)';
+      telEl.textContent = cur[telKey];
+    }
+
+    document.getElementById('modeBefore').onclick = () => { osMode = 'before'; renderOS(); };
+    document.getElementById('modeAfter').onclick = () => { osMode = 'after'; renderOS(); };
+
+    // 6. RUNE VAULT 2.0 Playable 4x4 Ancient Light Lock Widget
+    // Directions: 0=Up, 1=Right, 2=Down, 3=Left
+    // Tile types define connected port pairs!
+    const RUNE_TYPES = {
+      'H': [[1,3]],           // Horizontal straight ━
+      'V': [[0,2]],           // Vertical straight ┃
+      'DR': [[1,2]],          // Down-Right corner ┏ (connects Right <-> Down)
+      'DL': [[2,3]],          // Down-Left corner ┓ (connects Down <-> Left)
+      'UR': [[0,1]],          // Up-Right corner ┗ (connects Up <-> Right)
+      'UL': [[0,3]]           // Up-Left corner ┛ (connects Up <-> Left)
+    };
+
+    // Initial board: 1 swap away from routing (row 0, col 0 entrance from Left -> exit Right at row 2, col 3 to Vault Seal!)
+    // Solution if cell 1 ('V') and cell 5 ('DL') are swapped -> wait let's design a crystal-clear 1-swap board!
+    // Solved path:
+    // (0,0) 'H' [L->R] -> (0,1) 'DL' [L->D] -> (1,1) 'UR' [U->R] -> (1,2) 'DL' [L->D] -> (2,2) 'UR' [U->R] -> (2,3) 'H' [L->R -> EXIT SEAL!]
+    // Let's swap (0,1) 'DL' with (0,2) 'V' in the starting board so swapping top-middle two tiles (or creative multi-swap) unlocks the seal!
+    const INITIAL_BOARD = [
+      'H',  'V',  'DL', 'UL',
+      'DR', 'UR', 'DL', 'V',
+      'UR', 'H',  'UR', 'H',
+      'UL', 'DR', 'H',  'UL'
+    ];
+    let rvBoard = [...INITIAL_BOARD];
+    let rvSelected = null;
+    let rvSwapCount = 0;
+    let rvLitSet = new Set();
+    let rvUnlocked = false;
+
+    function runeSvg(type, isLit) {
+      const stroke = isLit ? '#fbbf24' : '#d6d3d1';
+      const glow = isLit ? 'filter="drop-shadow(0 0 4px #fbbf24)"' : '';
+      const paths = {
+        'H': 'M 4 20 L 36 20',
+        'V': 'M 20 4 L 20 36',
+        'DR': 'M 36 20 L 20 20 L 20 36',
+        'DL': 'M 4 20 L 20 20 L 20 36',
+        'UR': 'M 20 4 L 20 20 L 36 20',
+        'UL': 'M 20 4 L 20 20 L 4 20'
+      };
+      return `<svg viewBox="0 0 40 40" fill="none">
+        <rect x="5" y="5" width="30" height="30" rx="5" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <path d="${paths[type]}" stroke="${stroke}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" ${glow}/>
+        <circle cx="20" cy="20" r="2.6" fill="${stroke}"/>
+      </svg>`;
+    }
+
+    function renderRvBoard() {
+      const g = document.getElementById('rvGrid');
+      g.innerHTML = '';
+      rvBoard.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'rv-cell' + (rvSelected === idx ? ' selected' : '') + (rvLitSet.has(idx) ? ' lit' : '');
+        btn.innerHTML = runeSvg(t, rvLitSet.has(idx));
+        btn.title = `Rune #${idx + 1}`;
+        btn.onclick = () => {
+          rvLitSet.clear();
+          if (rvSelected === null) {
+            rvSelected = idx;
+          } else if (rvSelected === idx) {
+            rvSelected = null;
+          } else {
+            const tmp = rvBoard[rvSelected];
+            rvBoard[rvSelected] = rvBoard[idx];
+            rvBoard[idx] = tmp;
+            rvSelected = null;
+            rvSwapCount++;
+            document.getElementById('rvSwaps').textContent = `SWAPS: ${rvSwapCount}`;
+          }
+          renderRvBoard();
+        };
+        g.appendChild(btn);
+      });
+      const seal = document.getElementById('rvSeal');
+      seal.classList.toggle('unlocked', rvUnlocked);
+      seal.textContent = rvUnlocked ? '🔓 UNLOCKED!' : '🔒 VAULT SEAL';
+    }
+
+    function fireRvBeam() {
+      rvLitSet.clear();
+      rvUnlocked = false;
+      // Enter at row 0, col 0 from Left (incoming dir = 3)
+      let r = 0, c = 0, inDir = 3;
+      const path = [];
+      const seen = new Set();
+      let unlocked = false;
+
+      while (r >= 0 && r < 4 && c >= 0 && c < 4) {
+        const idx = r * 4 + c;
+        const key = `${idx}:${inDir}`;
+        if (seen.has(key)) break;
+        seen.add(key);
+
+        const type = rvBoard[idx];
+        const pairs = RUNE_TYPES[type];
+        let outDir = -1;
+        for (const [a, b] of pairs) {
+          if (a === inDir) outDir = b;
+          else if (b === inDir) outDir = a;
+        }
+        if (outDir === -1) break; // groove mismatch!
+
+        path.push(idx);
+        if (c === 3 && outDir === 1) {
+          unlocked = true;
+          break;
+        }
+        if (outDir === 0) { r--; inDir = 2; }
+        else if (outDir === 1) { c++; inDir = 3; }
+        else if (outDir === 2) { r++; inDir = 0; }
+        else if (outDir === 3) { c--; inDir = 1; }
+      }
+
+      const statusEl = document.getElementById('rvStatus');
+      if (path.length === 0) {
+        statusEl.style.color = '#fb7185';
+        statusEl.textContent = lang === 'en' ? '⚠ Entry groove blocked at (1,1)!' : '⚠ 入口第一格槽口未對齊！';
+        renderRvBoard();
+        return;
+      }
+
+      path.forEach((cellIdx, step) => {
+        setTimeout(() => {
+          rvLitSet.add(cellIdx);
+          if (step === path.length - 1) {
+            rvUnlocked = unlocked;
+            if (unlocked) {
+              statusEl.style.color = '#34d399';
+              statusEl.textContent = lang === 'en'
+                ? `🔓 VAULT SEAL UNLOCKED! (${path.length} runes · QA PASS)`
+                : `🔓 古鎖成功破封！（貫穿 ${path.length} 格鎖芯 · 驗收通過）`;
+            } else {
+              statusEl.style.color = '#fbbf24';
+              statusEl.textContent = lang === 'en'
+                ? `⚡ Beam stopped after ${path.length} cells — Hint: swap top row Tile 2 & Tile 3!`
+                : `⚡ 光束行咗 ${path.length} 格受阻 — 提示：試下交換第一行第 2 同第 3 格！`;
+            }
+          }
+          renderRvBoard();
+        }, step * 110);
+      });
+    }
+
+    document.getElementById('rvFireBtn').onclick = fireRvBeam;
+    document.getElementById('rvResetBtn').onclick = () => {
+      rvBoard = [...INITIAL_BOARD];
+      rvSelected = null;
+      rvSwapCount = 0;
+      rvLitSet.clear();
+      rvUnlocked = false;
+      document.getElementById('rvSwaps').textContent = 'SWAPS: 0';
+      document.getElementById('rvStatus').style.color = '#fbbf24';
+      document.getElementById('rvStatus').textContent = lang === 'en'
+        ? '🔒 SEAL LOCKED — Hint: Swap top row #2 & #3, then Fire!'
+        : '🔒 封印鎖定中 — 提示：交換頂行第 2 同第 3 格再撳發射！';
+      renderRvBoard();
+    };
+
+    // 7. Shipped Systems Matrix + Modal
+    let projFilter = 'all';
+    const PROJECTS = [
+      {
+        cat: 'os', badge: 'COMPANY OS & BI',
+        t_en: 'Unified Company OS & Executive Single-Truth BI',
+        t_zh: '企業級 Company OS ＆ 管理層「一條數」AI 看板',
+        d_en: 'Connected HR, Sales, Marketing & Ops across Google Workspace, Notion, and Discord into one live KPI stream.',
+        d_zh: '打通人事部、Sales、Marketing 同日常營運，串聯 Google 全家桶、Notion 同 Discord 呈現實時一條數。',
+        prob: 'Departments worked in isolated spreadsheets and chat threads, forcing leadership to reconcile conflicting numbers manually every week.',
+        arch: 'Python & Google Workspace APIs (Drive/Sheets/Gmail) ingest operational records into a normalized schema -> Claude/Gemini summarize anomalies -> Notion hosts living SOPs while Discord/Telegram webhooks push real-time alerts and KPI dashboards.',
+        out: 'Eliminated routine manual status reporting and gave leadership & department heads a single real-time operational truth.',
+        tags: ['Google Antigravity', 'Google Sheets/Drive API', 'Notion', 'Discord', 'Gemini / Claude', 'Python']
+      },
+      {
+        cat: 'os', badge: 'SUPPLY CHAIN AI',
+        t_en: 'Zero-Touch Email Order Triage & Autonomous Procurement',
+        t_zh: 'AI 電郵自動分單 → Telegram 派貨 → 自動出 PO 補貨系統',
+        d_en: 'LLM classifies incoming order emails, dispatches warehouse lists to Telegram, syncs stock, and auto-issues supplier POs.',
+        d_zh: 'AI 自動讀信分單去後台、推送每日出貨清單去倉務 Telegram，並喺原料低水位時自動向供應商落單補貨。',
+        prob: 'Supporting 50+ retail & F&B partners manually created inbox bottlenecks, missed warehouse cutoffs, and raw-material stockout risks.',
+        arch: 'Incoming email listener -> LLM semantic order classifier & extractor -> multi-backend order router -> Telegram Bot daily shipping manifest + live Google Sheets API inventory deduction -> threshold daemon auto-generating supplier POs.',
+        out: 'Scaled seamlessly across 50+ distribution partners at Magnolia Lab with zero extra clerical headcount.',
+        tags: ['Python', 'LLM Triage', 'Telegram Bot API', 'Google Sheets API', 'SQL GPM Matrix']
+      },
+      {
+        cat: 'agents', badge: 'MULTI-AGENT GOVERNANCE',
+        t_en: 'Dual-AI Zero-Conflict Production Protocol (AGENTS.md v1.1)',
+        t_zh: '《灰燼天平》雙 AI 零重疊協作協議＋Excel 一鍵同步管線',
+        d_en: 'Partitioned handoff queues, CBR cross-team tickets, Red/Yellow/Green gates, Excel-to-engine sync, and 3-line Discord digests.',
+        d_zh: '首創分區發件箱（0% 合併衝突）、CBR 跨組工單、紅黃綠燈預檢腳本、Excel 一鍵同步入遊戲及 3 行 Discord 白話戰報。',
+        prob: 'Parallel AI agents and multidisciplinary contributors frequently overwrite shared files, break schemas, and overwhelm stakeholders with technical logs.',
+        arch: 'Strict file-ownership matrix + separate read/write outboxes (from_code.md / from_art.md) + CBR ticket IDs + automated preflight_check.py role auditor + 1-click Excel skill-table sync (.xlsx -> Godot 4.8) + 3-line Discord human status summaries.',
+        out: 'Achieved 0% text/asset merge conflicts across parallel code & art production tracks—directly transferable to enterprise human + AI department governance.',
+        tags: ['Google Antigravity', 'Claude Code', 'Python Preflight', 'Excel Pipeline', 'Discord Ops', 'Godot 4.8']
+      },
+      {
+        cat: 'game', badge: 'PRODUCT REBUILD & QA',
+        t_en: 'RuneVault 2.0 — Full Rebuild & Headless QA Simulation Harness',
+        t_zh: '《符文地窖 RuneVault 2.0》全面重生重製 ＆ Headless 自動驗收流',
+        d_en: 'End-to-end game rebuild backed by 4 headless CLI QA scripts, 20-seed balance cohorts, and auto-GPU zero-install packaging.',
+        d_zh: '由舊版重構成高完成度 2.0：配備 4 套 Headless 自動 QA 腳本、20 種子平衡對照實驗及自動偵測 DX12/OpenGL 免安裝包。',
+        prob: 'Visual/UX debt and uncalibrated mid-game progression required a disciplined rebuild without breaking deterministic core solver mechanics.',
+        arch: 'Separated pure simulation core (beam_sim.gd) from presentation -> built CLI headless test runners (qa_logic, qa_ui, qa_retry, qa_swap_feedback) -> ran 20-seed controlled cohort simulations + Blender 5.3 CLI GLB pipeline verification + dual DX12/OpenGL launcher scripts.',
+        out: 'Shipped verifiable Windows & Web builds with SHA256 integrity manifests and zero-install tester onboarding.',
+        tags: ['Godot 4.8', 'Headless Automated QA', 'Blender 5.3 CLI', 'Cohort Simulation', 'Release Engineering']
+      },
+      {
+        cat: 'apps', badge: 'iOS FIELD OPS APP',
+        t_en: 'SnapLog — iOS Before & After PDF Field Report Generator',
+        t_zh: 'SnapLog — iOS 前線營運 Before & After 自動 PDF 報告 App',
+        d_en: 'Mobile operational tool turning frontline before/after inspection photos into standardized client-ready PDF reports.',
+        d_zh: '專為前線巡查與驗收而設嘅 iOS App，影完前後對比相即自動排版生成專業 PDF 報告。',
+        prob: 'Field and store operations teams wasted 30–45 minutes per job manually pasting before/after photos from phone chats into desktop report templates.',
+        arch: 'Native iOS capture & pairing workflow -> automated layout & timestamping engine -> instant standardized PDF export + live public product documentation site (tony96128.github.io/snaplog-site).',
+        out: 'Compressed field documentation turnaround from desktop paperwork into a 30-second mobile action.',
+        tags: ['iOS App', 'PDF Automation', 'Field Operations', 'GitHub Pages']
+      },
+      {
+        cat: 'agents', badge: 'MCP SERVER ENGINEERING',
+        t_en: 'sts2-mcp & stardew-ai — Full-Control Game MCP Servers',
+        t_zh: 'sts2-mcp ＆ stardew-ai — 讓 LLM 實時操控商業遊戲嘅 MCP 伺服器',
+        d_en: 'Custom Model Context Protocol servers + C# mods exposing live state reading and autonomous action execution to LLMs.',
+        d_zh: '自建 MCP Server 結合 C# SMAPI Mod 同 Python 驅動器，令大型語言模型可完整讀取狀態並自主玩通商業遊戲。',
+        prob: 'Off-the-shelf LLMs can chat but cannot reliably inspect complex real-time client state or execute deterministic multi-step actions inside closed desktop software.',
+        arch: 'Injected state/action hooks into commercial clients (*Slay the Spire 2*, *Stardew Valley*) -> exposed structured MCP tools for combat, navigation, inventory & rewards -> paired with offline simulation harnesses (*brotato-autobattler*, *guixu*).',
+        out: 'Proved end-to-end agentic control over complex stateful desktop applications—the exact foundation needed for legacy enterprise software automation.',
+        tags: ['MCP (Model Context Protocol)', 'Python', 'C# / .NET', 'Agent State Control', 'Simulation Harness']
+      },
+      {
+        cat: 'apps', badge: 'COMMERCIAL POS & CRM',
+        t_en: 'Dual Production POS Systems & Automated BD CRM',
+        t_zh: '兩套實戰門市 POS 系統（Edge + SQLite）＆ 自動化 BD CRM',
+        d_en: 'Cloudflare Workers Edge + Flask/SQLite POS platforms and custom BD CRM powering HK$250K/mo & Tainan turnaround venues.',
+        d_zh: '以 Cloudflare Workers + Flask/SQLite 打造兩套正式商用 POS 及自動出報表 CRM，支撐月收 $250K 門市及台南店轉虧為盈。',
+        prob: 'Generic POS and CRM subscriptions lacked custom consignment/tier pricing logic and forced BD reps to write repetitive weekly pipeline reports.',
+        arch: 'bar-pos-edge (Cloudflare Workers menu & background sync) + bar-pos-backend (Flask + SQLite ordering, checkout & live stock) + automated BD Pipeline CRM pushing management summaries.',
+        out: 'Drove daily data-backed staffing & menu SOPs across Hong Kong and Taiwan venues with $0 recurring SaaS bloat.',
+        tags: ['Cloudflare Workers', 'Flask', 'SQLite', 'Python', 'Google Sheets API', 'BizOps']
+      },
+      {
+        cat: 'agents', badge: '330K CORPUS RAG & LOCAL AI',
+        t_en: 'CUHK 330,000-Poem RAG Platform & Self-Hosted Local AI Stack',
+        t_zh: '中大 33 萬首唐宋詩詞 RAG 問答平台 ＆ 本地私有化 AI Agent 架構',
+        d_en: 'Multi-database natural-language Q&A with strict guardrails, plus FastAPI + Cloudflare Tunnel + local Qwen (llama.cpp) server.',
+        d_zh: '結合 Python 處理 33 萬首詩詞建立多源檢索（RAG）與回答邊界控制；另自建 FastAPI + Cloudflare Tunnel + 本地 Qwen 伺服器。',
+        prob: 'Academic and enterprise knowledge bases require high-recall retrieval across 300K+ records without hallucination or unauthorized scope drift.',
+        arch: 'Python corpus ingestion & indexing across multiple databases -> hybrid retrieval + system-prompt scope guardrails -> full web UI & public workshops. Complemented by MyAIAgent (FastAPI + localhost/Cloudflare auth middleware + local Qwen4 & jev-tool bulk classifier).',
+        out: 'Delivered full research platform from spec to public launch at CUHK, plus low-cost high-throughput private LLM pipelines.',
+        tags: ['Python', 'RAG Architecture', 'System-Prompt Guardrails', 'FastAPI', 'Cloudflare Tunnel', 'Qwen / llama.cpp']
+      }
+    ];
+
+    const FILTERS = [
+      { id: 'all', en: 'All Systems (8)', zh: '全部實戰系統 (8)' },
+      { id: 'os', en: 'Company OS & Supply Chain', zh: '企業 OS 與供應鏈' },
+      { id: 'agents', en: 'AI Agents, MCP & RAG', zh: 'AI Agent / MCP / 治理' },
+      { id: 'apps', en: 'POS, CRM & iOS Apps', zh: '商用 POS / CRM / iOS' },
+      { id: 'game', en: 'Rebuild & Automated QA', zh: '遊戲重製與自動 QA' }
+    ];
+
+    function renderProjects() {
+      const fRow = document.getElementById('projFilters');
+      fRow.innerHTML = '';
+      FILTERS.forEach(f => {
+        const b = document.createElement('button');
+        b.className = 'dept-tab' + (projFilter === f.id ? ' active' : '');
+        b.textContent = lang === 'en' ? f.en : f.zh;
+        b.onclick = () => { projFilter = f.id; renderProjects(); };
+        fRow.appendChild(b);
+      });
+
+      const grid = document.getElementById('projGrid');
+      grid.innerHTML = '';
+      PROJECTS.filter(p => projFilter === 'all' || p.cat === projFilter).forEach(p => {
+        const card = document.createElement('button');
+        card.className = 'proj-card';
+        card.innerHTML = `
+          <div>
+            <div class="proj-top">
+              <span class="proj-cat">${p.badge}</span>
+              <span class="proj-arrow">SPEC ↗</span>
+            </div>
+            <div class="proj-title">${lang === 'en' ? p.t_en : p.t_zh}</div>
+            <div class="proj-desc">${lang === 'en' ? p.d_en : p.d_zh}</div>
+          </div>
+          <div class="proj-stack">
+            ${p.tags.slice(0, 4).map(t => `<span class="mini-tag">${t}</span>`).join('')}
+          </div>
+        `;
+        card.onclick = () => openModal(p);
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(p) {
+      document.getElementById('mCat').textContent = p.badge;
+      document.getElementById('mTitle').textContent = lang === 'en' ? p.t_en : p.t_zh;
+      document.getElementById('mSum').textContent = lang === 'en' ? p.d_en : p.d_zh;
+      document.getElementById('mProb').textContent = p.prob;
+      document.getElementById('mArch').textContent = p.arch;
+      document.getElementById('mOut').textContent = p.out;
+      document.getElementById('mTags').innerHTML = p.tags.map(t => `<span class="mini-tag">${t}</span>`).join('');
+      document.getElementById('projModal').classList.add('open');
+    }
+    document.getElementById('modalCloseBtn').onclick = () => document.getElementById('projModal').classList.remove('open');
+    document.getElementById('projModal').onclick = e => {
+      if (e.target.id === 'projModal') document.getElementById('projModal').classList.remove('open');
+    };
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.getElementById('projModal').classList.remove('open');
+    });
+
+    // 8. Live Preflight Audit Terminal Animation
+    document.getElementById('runAuditBtn').onclick = () => {
+      const el = document.getElementById('termLines');
+      const steps = [
+        '> python preflight_audit.py --env hongkong-prod',
+        '[OK] Google Workspace ↔ Notion ↔ Discord webhooks: SYNCED (42ms)',
+        '[OK] Email Order Triage → Telegram → Auto-PO daemon: 0 QUEUE BACKLOG',
+        '[OK] AGENTS.md v1.1 zero-conflict lock & headless QA (20 seeds): PASS',
+        '[READY] Routine manual hours = 0. Ready for next AI Ops leadership role.'
+      ];
+      el.textContent = '';
+      steps.forEach((line, i) => {
+        setTimeout(() => {
+          el.textContent += (i ? '\n' : '') + line;
+        }, i * 240);
+      });
+    };
+
+    // 9. Interactive Career Timeline
+    const ROLES = [
+      {
+        role_en: 'Operations & Business Systems Manager', role_zh: '營運及商業系統經理 (Operations & Business Systems Manager)',
+        co: 'Commercial Enterprise (Current)', date: 'Sep 2026 – Present · HK',
+        kpi: 'Company OS: Workspace + Notion + Discord + Single-Truth BI',
+        pts_en: [
+          'Architected cross-departmental workflows uniting Sales, Marketing, HR, and Operations into a single operating environment.',
+          'Built AI-assisted executive dashboards (Google Antigravity / Gemini / Claude + Sheets API) presenting one unified real-time metric stream.',
+          'Eliminated recurring manual data entry and handoff delays across teams. (Transitioning solely for core-urban commute proximity & dedicated AI Ops scale.)'
+        ],
+        pts_zh: [
+          '打通 Sales、Marketing、HR 同日常營運跨部門流程，串聯 Google Workspace、Notion 同 Discord 建立統一工作系統。',
+          '運用 Google Antigravity / Gemini / Claude + Sheets API 建立管理層「一條數」實時 Dashboard，取代人手砌表。',
+          '大幅消滅日常重複入數與跨部門交接延誤。（因現職通勤距離過遠，希望轉往市區核心／Hybrid 團隊深耕 AI Ops。）'
+        ]
+      },
+      {
+        role_en: 'Key Account Manager', role_zh: '重點客戶經理 (Key Account Manager)',
+        co: 'Eve Bliss', date: 'Feb 2026 – Aug 2026 · HK',
+        kpi: '4.3× Volume Growth (2,000 → 8,700 cans/mo) · Tier-1 Chains',
+        pts_en: [
+          'Managed CitySuper, Wellcome, ParknShop, 7-Eleven, NXTRY & Pickleball venues; designed wholesale, consignment & subscription tiers.',
+          'Built automated Order-to-Payment tracking & monthly reporting on Google Sheets API across Sales, Logistics & Finance.',
+          'Conceptualized HK\'s first concept non-alcoholic bar in Central, producing event visuals in-house with ComfyUI.'
+        ],
+        pts_zh: [
+          '管理百佳、惠康、CitySuper、7-Eleven 等重點連鎖渠道，月銷量由 2,000 暴增 4.3 倍至 8,700 罐。',
+          '用 Google Sheets API 建立 Order-to-Payment 自動對數與跨渠道月報系統，打通銷售、物流同財務。',
+          '策劃中環首間無酒精概念 Bar 及品牌活動，以 AI 視覺管線包辦設計素材。'
+        ]
+      },
+      {
+        role_en: 'Operations & Systems Consultant (Contract)', role_zh: '營運及系統顧問 (Contract Consultant)',
+        co: 'Folk The Bar', date: 'Mar 2026 · Tainan, Taiwan',
+        kpi: 'Loss-Making → Break-Even Turnaround · AI-Built POS',
+        pts_en: [
+          'Built and deployed the venue\'s custom POS and operational reporting tool using agentic AI workflows.',
+          'Turned the venue from loss-making to break-even via data-driven staffing/menu SOPs and merchant partnerships.'
+        ],
+        pts_zh: [
+          '以 AI 親手由零開發門市專屬 POS 與營運數據系統，將每日交易數據轉化為排更、採購與定價 SOP。',
+          '透過自建活動企劃與異業合作，成功令門市由虧轉盈（Break-even）。'
+        ]
+      },
+      {
+        role_en: 'Operations Manager', role_zh: '營運經理 (Operations Manager)',
+        co: '五味雜陳 Magnolia Lab Limited', date: 'Jun 2020 – Nov 2025 · HK',
+        kpi: '50+ Retail/F&B Partner Network · Zero-Touch Auto-PO + SQL GPM',
+        pts_en: [
+          'Built end-to-end operational infrastructure supporting 50+ FMCG, clinic, retail & F&B partners.',
+          'Shipped AI email-to-order triage, Telegram shipping manifests, live Google Sheets stock sync, and autonomous supplier PO triggers.',
+          'Controlled Gross Profit Margin (GPM) across R&D-to-Sales using SQL inventory systems and cost-modeling matrices.'
+        ],
+        pts_zh: [
+          '建立端到端營運架構，支撐全港 50+ 零售、診所及餐飲合作夥伴。',
+          '打造「AI 電郵分單 → Telegram 出貨單 → 實時庫存同步 → 低水位自動向供應商出 PO」零人手後勤閉環。',
+          '以 SQL 庫存系統及成本模型矩陣實時監控毛利率（GPM）與資源配置。'
+        ]
+      },
+      {
+        role_en: 'Operations Manager & Project Lead Roles', role_zh: '五味堂 0-to-1 營運經理 ／ 中大 CUHK 專案負責人 ／ FunNow BD 經理',
+        co: 'Clan & Co · CUHK · FunNow Group', date: 'Dec 2023 – Nov 2025 · HK & SG',
+        kpi: 'HK$250K/mo Bar Launch · 330K-Poem RAG · +150% Platform Sales',
+        pts_en: [
+          '五味堂 Clan & Company: Built venue from zero with 大安茶冰室 to stable HK$250K monthly revenue.',
+          'CUHK Project Lead: Delivered 330,000 Tang–Song poem Python + RAG web platform & led public technical workshops.',
+          'FunNow Group BD Manager: Led 3-person team to +150% sales volume (7–20% MoM growth); built auto-reporting BD CRM & optimized Google/Meta CPA/CPC + SEO.'
+        ],
+        pts_zh: [
+          '五味堂 Clan & Co：由零籌建實體酒吧並制定前線 SOP，達成穩定月收 HK$250K。',
+          '香港中文大學 Project Lead：以 Python + 多源 RAG 架構交付 33 萬首唐宋詩詞研究問答網站，並主講公開技術工作坊。',
+          'FunNow BD Manager：帶領 3 人團隊實現 +150% 銷量增長（每月持續增長 7–20%），自建自動報表 CRM 並優化 Google/Meta 廣告與 SEO。'
+        ]
+      }
+    ];
+
+    let openRoleIdx = 0;
+    function renderTimeline() {
+      const box = document.getElementById('timelineList');
+      box.innerHTML = '';
+      ROLES.forEach((r, idx) => {
+        const div = document.createElement('div');
+        div.className = 'tl-item' + (openRoleIdx === idx ? ' open' : '');
+        const pts = lang === 'en' ? r.pts_en : r.pts_zh;
+        div.innerHTML = `
+          <div class="tl-head">
+            <div class="tl-role">${lang === 'en' ? r.role_en : r.role_zh} · <span class="tl-co">${r.co}</span></div>
+            <div class="tl-date">${r.date}</div>
+          </div>
+          <span class="tl-kpi">${r.kpi}</span>
+          <ul class="tl-details">
+            ${pts.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        `;
+        div.onclick = () => { openRoleIdx = openRoleIdx === idx ? -1 : idx; renderTimeline(); };
+        box.appendChild(div);
+      });
+    }
+
+    // 10. Copy Email, Theme & Language Switchers
+    document.getElementById('copyEmailBtn').onclick = () => {
+      navigator.clipboard?.writeText('tony96128@gmail.com');
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    };
+
+    document.getElementById('themeBtn').onclick = () => {
+      const html = document.documentElement;
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    };
+
+    function applyLang() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+      });
+      renderAiDock();
+      renderOS();
+      renderProjects();
+      renderTimeline();
+    }
+
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'en' ? 'zh' : 'en';
+      applyLang();
+    };
+
+    // Init everything
+    applyLang();
+    renderRvBoard();
+  </script>
+</body>
+</html>
