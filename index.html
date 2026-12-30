@@ -230,6 +230,49 @@
     }
 
     /* HERO TILE */
+    .hero-top-split {
+      display: grid;
+      grid-template-columns: 1fr 188px;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .hero-portrait-card {
+      position: relative;
+      width: 188px;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-2);
+      box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.14);
+      flex-shrink: 0;
+    }
+    .hero-portrait-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      display: block;
+    }
+    .hero-portrait-tag {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
     .hero-badges {
       display: flex;
       flex-wrap: wrap;
@@ -914,6 +957,8 @@
     }
     @media (max-width: 640px) {
       .projects-grid, .pipeline-nodes, .metrics-subgrid { grid-template-columns: 1fr; }
+      .hero-top-split { grid-template-columns: 1fr; }
+      .hero-portrait-card { width: 148px; height: 172px; }
       .tile { padding: 18px; }
       .sys-id span.hide-sm { display: none; }
     }
@@ -956,19 +1001,31 @@
           <span>ID: TONY96128</span>
         </div>
 
-        <div class="hero-badges">
-          <span class="status-chip" data-i18n="hero_avail">🟢 Open to AI Operations &amp; BizOps Lead Roles (HK Core / Hybrid)</span>
-          <span class="role-chip">6+ YRS OPS × AGENT ENGINEERING</span>
+        <div class="hero-top-split">
+          <div>
+            <div class="hero-badges">
+              <span class="status-chip" data-i18n="hero_avail">🟢 Open to AI Operations &amp; BizOps Lead Roles (HK Core / Hybrid)</span>
+              <span class="role-chip">6+ YRS OPS × AGENT ENGINEERING</span>
+            </div>
+
+            <h1 class="hero-title">
+              Wong Chi Wang, Owen<br />
+              <span class="grad" data-i18n="hero_sub">AI Operations &amp; Company OS Architect</span>
+            </h1>
+
+            <p class="hero-pitch" style="margin-bottom:0;" data-i18n="hero_pitch">
+              I turn fragmented departmental work across <strong>Sales, Supply Chain, Finance, HR, and Marketing</strong> into a unified <strong>"Company OS"</strong>—delivering <strong>one single-truth metric dashboard</strong> and eliminating routine manual tasks by shipping production AI workflows myself.
+            </p>
+          </div>
+
+          <div class="hero-portrait-card">
+            <img src="owen-portrait.jpg" alt="Wong Chi Wang, Owen — AI Operations Architect" />
+            <div class="hero-portrait-tag">
+              <span>OWEN WONG</span>
+              <span style="color:#34d399;">● HKG</span>
+            </div>
+          </div>
         </div>
-
-        <h1 class="hero-title">
-          Wong Chi Wang, Owen<br />
-          <span class="grad" data-i18n="hero_sub">AI Operations &amp; Company OS Architect</span>
-        </h1>
-
-        <p class="hero-pitch" data-i18n="hero_pitch">
-          I turn fragmented departmental work across <strong>Sales, Supply Chain, Finance, HR, and Marketing</strong> into a unified <strong>"Company OS"</strong>—delivering <strong>one single-truth metric dashboard</strong> and eliminating routine manual tasks by shipping production AI workflows myself.
-        </p>
 
         <div class="ai-dock-label" data-i18n="dock_label">⚡ Daily AI &amp; Agentic Production Stack (Click any tool to inspect how I deploy it)</div>
         <div class="ai-dock" id="aiDock"></div>
